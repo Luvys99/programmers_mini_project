@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>글쓰기 - 미니 게시판</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="board.html">미니 게시판</a>
+      <nav>
+        <a href="board.html">목록</a>
+        <a href="write.html">글쓰기</a>
+        <!-- 로그인 성공하면 아래 UI가 보이도록 -->
+        <!-- <span>김기수님</span>
+          <button id="logout-btn" class="btn">로그아웃</button> -->
+        <!-- 로그인 안되어 있으면 아래 UI가 보이도록 -->
+        <a href="login.html">로그인</a>
+        <a href="register.html">회원가입</a>
+      </nav>
+    </header>
+
+    <h2>새 글쓰기</h2>
+    <form id="post-form" class="form">
+      <input name="title" placeholder="제목" />
+      <textarea name="content" placeholder="내용"></textarea>
+      <button type="submit" class="btn">등록</button>
+    </form>
+
+    <footer class="site-footer">미니 게시판 · 실습용 프로젝트</footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/layout.js"></script>
+  </body>
+</html>
