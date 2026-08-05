@@ -8,12 +8,16 @@
   <body>
     <div id="app-header"></div>
 
-    <div id="post-detail">
-      <div class="card">
-        <h2>첫 번째 글</h2>
-        <div class="meta">김기수 · 5분전</div>
-        <p>안녕하세요, 첫 번째 글입니다.</p>
-      </div>
+    <div id="post-detail"></div>
+    <h3>댓글</h3>
+    <form id="comment-form" class="comment-form">
+      <input name="content" placeholder="댓글을 입력하세요" />
+      <button type="submit" class="btn">등록</button>
+    </form>
+
+    <!-- 이벤트를 걸어서 삭제버튼에 이벤트 위임을 통해서 동작을 걸 것이다. -->
+    <div id="comment-list">
+
     </div>
 
     <div id="app-footer"></div>

@@ -18,7 +18,8 @@ function postCardHtml(post){
 
 // 게시글을 불러와서 뿌려주는 코드
 function renderPosts() {
-    const list = JSON.parse(localStorage.getItem("mb.posts") || "[]").sort( (a,b) => new Date(b.createAt) - new Date(a.createAt),
+    const list = JSON.parse(localStorage.getItem("mb.posts") || "[]")
+        .sort( (a,b) => new Date(b.createAt) - new Date(a.createAt),
     );
 
     const box = $("#post-list");
