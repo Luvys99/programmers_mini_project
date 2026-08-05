@@ -9,7 +9,7 @@
 const postId = getParam("id");
 
 function renderPost() {
-    const posts = JSON.parse(localStorage.getItem("mb.posts") || "[]");
+    const posts = Store.getPosts();
     const post = posts.find(p => p.id === postId);
     const box = $("#post-detail");
     if(!post){
@@ -34,7 +34,7 @@ function renderPost() {
         deleteBtn.addEventListener("click", () => {
             if(!confirm("정말 삭제할까요?")) return;
             const remaining = posts.filter(p => p.id !== postId);
-            localStorage.setItem("mb.posts", JSON.stringify(remaining));
+            Store.savePosts(remaining);
             location.href = "board.html";
         });
     }
@@ -56,7 +56,7 @@ function postCommentHtml(comment) {
 }
 
 function renderComments() {
-    const list = JSON.parse(localStorage.getItem("mb.comments") || "[]")
+    const list = Store.getComments()
         .filter((c) => c.postId === postId)
         .sort((a,b) => new Date(b.createAt) - new Date(a.createAt));
 
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const content = (fd.get("content") || "").trim();
         if(!content) return alert("댓글 내용을 입력해주세요.");
 
-        const comments = JSON.parse(localStorage.getItem("mb.comments") || "[]");
+        const comments = Store.getComments();
         comments.push({
             id: uid("comment"),
             postId,
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
             content,
             createAt: new Date().toISOString(),
         });
-        localStorage.setItem("mb.comments", JSON.stringify(comments));
+        Store.saveComments(comments);
 
         e.target.reset();
         renderComments();
@@ -100,10 +100,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if(!btn) return;
         if(!confirm("이 댓글을 삭제하시겠습니까?")) return;
 
-        const reaminig = JSON.parse(localStorage.getItem("mb.comments") || "[]")
-            .filter((c) => c.id !== btn.dataset.id);
-
-        localStorage.setItem("mb.comments", JSON.stringify(reaminig));
+        const reaminig = Store.getComments().filter((c) => c.id !== btn.dataset.id);
+        Store.saveComments(reaminig);
         renderComments();
     });
 

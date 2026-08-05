@@ -19,7 +19,8 @@ const Auth = {
       };
     }
     // 가입된 회원인지 확인
-    const users = JSON.parse(localStorage.getItem("mb.users") || "[]");
+    //const users = JSON.parse(localStorage.getItem("mb.users") || "[]");
+    const users = Store.getUsers();
     if (users.find((u) => u.email === email)) {
       return {
         ok: false,
@@ -29,14 +30,16 @@ const Auth = {
     // 실제 회원 가입
     const user = { id: uid("user"), nickname, email, password };
     users.push(user);
-    localStorage.setItem("mb.users", JSON.stringify(users));
+    // localStorage.setItem("mb.users", JSON.stringify(users));
+    Store.saveUsers(users);
     return {
       ok: true,
       user,
     };
   },
   login({ email, password }) {
-    const users = JSON.parse(localStorage.getItem("mb.users") || "[]");
+    // const users = JSON.parse(localStorage.getItem("mb.users") || "[]");
+    const users = Store.getUsers();
     const user = users.find((u) => u.email === (email || "").trim());
     if (!user || user.password !== password) {
       return {
@@ -44,19 +47,23 @@ const Auth = {
         error: "이메일 또는 비밀번호가 올바르지 않습니다.",
       };
     }
-    localStorage.setItem("mb.session", user.id);
+    //localStorage.setItem("mb.session", user.id);
+    Store.setSession(user.id);
     return {
       ok: true,
       user,
     };
   },
   currentUser() {
-    const id = localStorage.getItem("mb.session");
+    // const id = localStorage.getItem("mb.session");
+    const id = Store.getSessionUserId();
     if (!id) return null;
-    const users = JSON.parse(localStorage.getItem("mb.users") || "[]");
-    return users.find((u) => u.id === id) || null;
+    // const users = JSON.parse(localStorage.getItem("mb.users") || "[]");
+    // return user.find((u) => u.id === id) || null;
+    return Store.getUsers().find((u) => u.id === id) || null;
   },
   logout() {
-    localStorage.removeItem("mb.session");
+    //localStorage.removeItem("mb.session");
+    Store.clearSession();
   },
 };
