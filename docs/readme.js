@@ -26,4 +26,8 @@
  * 
  * git hub에 올린 커밋이라면 rebase하면 안된다. 충돌 날 수도 있기 때문!
  * 그래서 push 하기 전에 수정하고 나서 github에 push해줘야 함!
+ * 
+ * rebase 자체를 취소하고 시작 전 상태로 즉시 돌리고 싶다면
+ * git rebase --abort 
+ * 
  */
