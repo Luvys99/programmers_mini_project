@@ -22,8 +22,8 @@
 
     <h2>로그인</h2>
     <form id="login-form" class="form">
-      <input name="email" placeholder="이메일" />
-      <input name="password" type="password" placeholder="비밀번호" />
+      <input name="email" placeholder="이메일" autocomplete="off" />
+      <input name="password" type="password" placeholder="비밀번호" autocomplete="off"/>
       <button type="submit" class="btn">로그인</button>
     </form>
     <p>아직 계정이 없나요? <a href="register.html">회원가입</a></p>
@@ -31,6 +31,8 @@
     <footer class="site-footer">미니 게시판 · 실습용 프로젝트</footer>
 
     <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
     <script src="js/layout.js"></script>
+    <script src="js/login.js"></script>
   </body>
 </html>
